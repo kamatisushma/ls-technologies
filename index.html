@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LS Technologies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #050816;
+      --surface: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #00c3ff;
+      --text: #ffffff;
+      --muted: #c7d2fe;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      padding: 22px 8%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(5, 8, 22, 0.85);
+      backdrop-filter: blur(14px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--accent);
+    }
+
+    /* SCROLL CONTAINER SYSTEM */
+    .scroll-track-timeline {
+      position: relative;
+      height: 200vh;
+    }
+
+    .sticky-viewport-box {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* HERO LAYOUT AREA */
+    .hero {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 8%;
+      z-index: 2;
+      background:
+        radial-gradient(circle at top left, #10215f, transparent 35%),
+        radial-gradient(circle at bottom right, #008cff, transparent 25%),
+        #050816;
+      will-change: opacity;
+    }
+
+    .left {
+      width: 50%;
+      z-index: 5;
+      will-change: opacity;
+    }
+
+    .left h1 {
+      font-size: 5rem;
+      line-height: 0.95;
+      margin-bottom: 24px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, var(--accent));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .left p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 35px;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+    }
+
+    .btn {
+      padding: 15px 34px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .secondary-btn {
+      border: 1px solid rgba(0, 195, 255, 0.5);
+      color: white;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(0, 195, 255, 0.15);
+      transform: translateY(-4px);
+    }
+
+    /* RIGHT CAMERA COMPONENT - UPPER ANCHOR TO MATCH SCREENSHOT IMAGES STYLES */
+    .right {
+      width: 45%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      position: absolute;
+      right: 8%;
+      top: 18vh;
+      z-index: 10;
+      will-change: transform, opacity;
+    }
+
+    .camera-container {
+      width: 420px;
+      max-width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .main-camera {
+      width: 100%;
+      border-radius: 18px;
+      filter: drop-shadow(0 30px 90px rgba(0, 195, 255, 0.18));
+    }
+
+    /* INTERSECTION SLIDEUP CLASS EFFECT RULES */
+    .feature-box,
+    .contact-box {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .show {
+      opacity: 1 !important;
+      transform: translateY(0px) !important;
+    }
+
+    /* WHY CHOOSE US AREA */
+    .features {
+      padding: 50px 8% 70px 8%;
+      background: #0b1022;
+      position: relative;
+      z-index: 20;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 50px;
+    }
+
+    .feature-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+
+    .feature-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 34px 28px;
+      border-radius: 26px;
+      transition: 0.4s;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-12px);
+      border-color: rgba(0, 195, 255, 0.5);
+      box-shadow: 0 20px 40px rgba(0, 195, 255, 0.14);
+    }
+
+    .feature-box i {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .feature-box h3 {
+      margin-bottom: 14px;
+    }
+
+    .feature-box p {
+      line-height: 1.8;
+      color: #d6d6d6;
+    }
+
+    /* 4 CAMERAS REVEAL OVERLAY FRAME SECTION */
+    .split-section {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: #050816;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0 8%;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.96);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), visibility 0s 0.4s;
+    }
+
+    .split-section.split-show {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), visibility 0s 0s;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 50px;
+    }
+
+    .camera-wrapper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px;
+      width: 100%;
+    }
+
+    .split-camera {
+      overflow: hidden;
+      border-radius: 24px;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 10px;
+      transition: 0.4s;
+    }
+
+    .split-camera:hover {
+      transform: translateY(-10px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(0, 195, 255, 0.15);
+    }
+
+    .split-camera img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 16px;
+      filter: drop-shadow(0 0 30px rgba(0, 195, 255, 0.4));
+      transition: 0.5s;
+    }
+
+    .split-camera:hover img {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    /* CONTACT SECTION SEGMENT */
+    .contact-section {
+      padding: 50px 8% 40px 8%;
+      background: #050816;
+      position: relative;
+      z-index: 20;
+    }
+
+    .contact-section h2 {
+      font-size: 4.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .contact-subtitle {
+      color: var(--muted);
+      margin-bottom: 45px;
+      text-align: center;
+      font-size: 1.2rem;
+    }
+
+    .contact-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-box {
+      flex: 1;
+      background: #060d1a;
+      border: 1px solid #111f38;
+      padding: 45px 30px;
+      border-radius: 24px;
+      backdrop-filter: blur(12px);
+      text-align: center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .contact-box:hover {
+      transform: translateY(-10px);
+      border-color: rgba(0, 195, 255, 0.5);
+      box-shadow: 0 20px 40px rgba(0, 195, 255, 0.15);
+    }
+
+    .contact-box i {
+      display: inline-flex;
+      width: 48px;
+      height: 48px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 195, 255, 0.12);
+      border-radius: 14px;
+      color: var(--accent);
+      font-size: 1.35rem;
+      margin-bottom: 25px;
+    }
+
+    .contact-box h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: var(--accent);
+    }
+
+    .contact-box p {
+      color: #ffffff;
+      font-size: 1.15rem;
+      opacity: 0.9;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 8% 30px 8%;
+      background: #020618;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      z-index: 20;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 38px;
+    }
+
+    .footer-col h4 {
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      color: #f4f7ff;
+    }
+
+    .footer-col p,
+    .footer-col li a {
+      color: #b4bcd8;
+    }
+
+    .footer-col p {
+      line-height: 1.8;
+      max-width: 320px;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links li a {
+      text-decoration: none;
+      color: #d8dff6;
+      transition: color 0.25s ease;
+    }
+
+    .footer-links li a:hover {
+      color: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .social-links a:hover {
+      transform: translateY(-3px);
+      background: rgba(0, 195, 255, 0.18);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      color: #8b95b0;
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 22px;
+    }
+
+    @media(max-width:1024px) {
+      .camera-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contact-box {
+        width: 100%;
+        max-width: 450px;
+      }
+    }
+
+    @media(max-width:900px) {
+      .scroll-track-timeline {
+        height: auto;
+      }
+
+      .sticky-viewport-box {
+        height: auto;
+      }
+
+      .hero {
+        position: relative;
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+        height: auto;
+        padding: 120px 8% 60px;
+      }
+
+      .left {
+        width: 100%;
+      }
+
+      .right {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        justify-content: center;
+        margin-top: 30px;
+      }
+
+      .left h1 {
+        font-size: 3.5rem;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .split-section {
+        position: relative;
+        height: auto;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        padding: 60px 8%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">LS Technologies</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="scroll-track-timeline">
+    <div class="sticky-viewport-box">
+
+      <section class="hero" id="heroSection">
+        <div class="left" id="leftContent">
+          <h1>SMART <br> SECURITY <br> SOLUTIONS</h1>
+          <p>Next Generation AI-Powered CCTV Surveillance Systems for Homes, Offices & Industries with Real-Time
+            Monitoring and 24/7 Protection.</p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn primary-btn">Get Started</a>
+            <a href="#solutions" class="btn secondary-btn">Learn More</a>
+          </div>
+        </div>
+
+        <div class="right" id="cameraWrapper">
+          <div class="camera-container">
+            <img src="cctvcamera.png" class="main-camera" id="mainCamera"
+              onerror="this.src='https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80'">
+          </div>
+        </div>
+      </section>
+
+      <section class="split-section" id="splitSection">
+        <h2 class="title">Smart CCTV Solutions</h2>
+        <div class="camera-wrapper">
+          <div class="split-camera">
+            <img src="cctvcamera1.jpeg"
+              onerror="this.src='https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=400'">
+          </div>
+          <div class="split-camera">
+            <img src="cctvcamera2.jpeg"
+              onerror="this.src='https://images.unsplash.com/photo-1590247813693-5541d1c609fd?auto=format&fit=crop&w=400'">
+          </div>
+          <div class="split-camera">
+            <img src="cctvcamera3.jpeg"
+              onerror="this.src='https://images.unsplash.com/photo-1622630998477-20aa696ecb05?auto=format&fit=crop&w=400'">
+          </div>
+          <div class="split-camera">
+            <img src="cctvcamera4.jpeg"
+              onerror="this.src='https://images.unsplash.com/photo-1549880181-56a44cf1aaa8?auto=format&fit=crop&w=400'">
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <section class="features">
+    <h2 class="section-title">Why Choose Us</h2>
+    <div class="feature-container">
+      <div class="feature-box">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>High Security</h3>
+        <p>AI-powered surveillance systems with real-time smart threat detection.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-video"></i>
+        <h3>4K Monitoring</h3>
+        <p>Crystal clear CCTV camera solutions for homes, offices and industries.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <h3>Mobile Access</h3>
+        <p>Access your live security footage anytime using your smartphone.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-headset"></i>
+        <h3>24/7 Support</h3>
+        <p>Dedicated technical support and maintenance for uninterrupted service.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2>Contact Us</h2>
+    <p class="contact-subtitle">Secure Your Future With Smart Surveillance Solutions</p>
+    <div class="contact-container">
+      <div class="contact-box">
+        <i class="fa-solid fa-envelope"></i>
+        <h3>Email</h3>
+        <p>support@lstechnologies.com</p>
+      </div>
+      <div class="contact-box">
+        <i class="fa-solid fa-phone"></i>
+        <h3>Mobile</h3>
+        <p>+91 9876543210</p>
+      </div>
+      <div class="contact-box">
+        <i class="fa-solid fa-location-dot"></i>
+        <h3>Location</h3>
+        <p>Bangalore, India</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>LS Technologies</h4>
+        <p>Premium security solutions for homes, offices, and industrial spaces with intelligent CCTV monitoring.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#solutions">Solutions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 LS Technologies. All Rights Reserved.</div>
+  </footer>
+
+  <script>
+    const mainCamera = document.getElementById("mainCamera");
+    const cameraWrapper = document.getElementById("cameraWrapper");
+    const leftContent = document.getElementById("leftContent");
+    const heroSection = document.getElementById("heroSection");
+    const splitSection = document.getElementById("splitSection");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+    document.querySelectorAll('.feature-box, .contact-box').forEach((el) => observer.observe(el));
+
+    let ticked = false;
+
+    function renderScrollElements() {
+      let scrollY = window.scrollY;
+      let viewportHeight = window.innerHeight;
+
+      let startPhase = viewportHeight * 0.15;
+      let phaseDuration = viewportHeight * 0.75;
+      let endPhase = startPhase + phaseDuration;
+
+      if (window.innerWidth > 900) {
+
+        /* --- STAGE 1: Reset top parameters default state --- */
+        if (scrollY < startPhase) {
+          cameraWrapper.style.transform = "translate(0px, 0px)";
+          mainCamera.style.transform = "rotate(0deg) scale(1)";
+          heroSection.style.opacity = "1";
+          leftContent.style.opacity = "1";
+          splitSection.classList.remove("split-show");
+        }
+
+        /* --- STAGE 2: Butter-smooth straight line horizontal move --- */
+        else if (scrollY >= startPhase && scrollY <= endPhase) {
+          let progress = (scrollY - startPhase) / phaseDuration;
+
+          // Pure polynomial factor interpolation for ultra fluid seamless rotation arcs
+          let smoothProgress = progress * progress * (3 - 2 * progress);
+
+          let windowWidth = window.innerWidth;
+          let initialOffsetRight = (windowWidth * 0.08) + 210;
+          let centerAxisX = windowWidth / 2;
+
+          let totalTranslationDeltaX = -(centerAxisX - initialOffsetRight);
+
+          // CRITICAL FIX: Fixed vertical Y offset distance precisely to 0px translation vector.
+          // This keeps the camera locked completely flat on the horizontal axis during transition!
+          let totalTranslationDeltaY = 0;
+
+          let currentX = smoothProgress * totalTranslationDeltaX;
+          let currentY = smoothProgress * totalTranslationDeltaY;
+          let rotationAngle = smoothProgress * 360; // slow rotation continuous loop spin mapping
+          let currentScale = 1 - (smoothProgress * 0.15);
+
+          cameraWrapper.style.transform = `translate(${currentX}px, ${currentY}px)`;
+          mainCamera.style.transform = `rotate(${rotationAngle}deg) scale(${currentScale})`;
+          heroSection.style.opacity = "1";
+
+          leftContent.style.opacity = 1 - (smoothProgress * 1.5);
+          splitSection.classList.remove("split-show");
+        }
+
+        /* --- STAGE 3: Instantaneous overlay cross fade split trigger --- */
+        else if (scrollY > endPhase) {
+          heroSection.style.opacity = "0";
+          leftContent.style.opacity = "0";
+          splitSection.classList.add("split-show");
+        }
+      }
+      ticked = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticked) {
+        window.requestAnimationFrame(renderScrollElements);
+        ticked = true;
+      }
+    });
+  </script>
+</body>
+
+</html>
